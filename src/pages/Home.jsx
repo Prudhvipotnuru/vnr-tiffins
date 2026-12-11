@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, MapPin } from 'lucide-react'
 import vnrcounter from '../assets/vnr-food.jpg'
+import { useLanguage } from '../context/LanguageContext'
 
 function Home() {
+    const { content } = useLanguage();
     return (
         <section className="max-w-7xl mx-auto px-5 md:px-8 py-12 md:py-20">
 
@@ -28,9 +30,7 @@ function Home() {
 
                     <p className="text-muted text-base md:text-lg
                         leading-relaxed max-w-md">
-                        Your neighbourhood stop for South Indian tiffins.
-                        Drop by, enjoy your favourites, or enquire about
-                        bulk orders.
+                        {content.heroDescription}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-4">
@@ -41,7 +41,7 @@ function Home() {
                          font-semibold hover:bg-brand-light
                          transition-colors"
                         >
-                            Explore Menu
+                            {content.exploreMenu}
                             <ArrowRight size={18} />
                         </Link>
 
@@ -50,7 +50,7 @@ function Home() {
                             className="text-brand font-semibold
                          hover:text-accent transition-colors"
                         >
-                            Bulk Orders →
+                            {content.bulkOrders} →
                         </Link>
                     </div>
 
@@ -69,7 +69,7 @@ function Home() {
                           bg-white/95 backdrop-blur-sm
                           rounded-lg px-4 py-3 shadow-lg">
                         <p className="text-brand font-semibold">
-                            VNR Tiffins
+                            {content.brand}
                         </p>
                         <p className="text-muted text-sm">
                             South Indian favourites

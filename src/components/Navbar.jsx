@@ -6,21 +6,32 @@ import {
     Phone,
 } from 'lucide-react'
 
-const navItems = [
-    { name: 'Home', path: '/', icon: Home },
-    { name: 'Menu', path: '/menu', icon: Utensils },
-    { name: 'Bulk Orders', path: '/bulk-orders', icon: ClipboardList },
-    { name: 'Contact', path: '/contact', icon: Phone },
-]
+import { useLanguage } from '../context/LanguageContext'
+import LanguageSwitcher from './LanguageSwitcher'
 
 function Navbar() {
+    const { content } = useLanguage()
+
+    const navItems = [
+        { name: content.home, path: '/', icon: Home },
+        { name: content.menu, path: '/menu', icon: Utensils },
+        { name: content.bulkOrders, path: '/bulk-orders', icon: ClipboardList },
+        { name: content.contact, path: '/contact', icon: Phone },
+    ]
+
     return (
         <>
-            {/* Desktop Navigation */}
+            {/* Desktop Header */}
             <header className="hidden md:block bg-white border-b border-border">
                 <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-                    <NavLink to="/" className="text-2xl font-bold text-brand">
-                        VNR TIFFINS
+
+                    <NavLink to="/" className="flex flex-col">
+                        <span className="text-2xl font-bold text-brand">
+                            {content.brand}
+                        </span>
+                        <span className="text-xs text-muted">
+                            {content.location}
+                        </span>
                     </NavLink>
 
                     <div className="flex items-center gap-8">
@@ -28,6 +39,7 @@ function Navbar() {
                             <NavLink
                                 key={item.path}
                                 to={item.path}
+                                end={item.path === '/'}
                                 className={({ isActive }) =>
                                     `font-medium transition-colors ${isActive
                                         ? 'text-brand'
@@ -38,8 +50,28 @@ function Navbar() {
                                 {item.name}
                             </NavLink>
                         ))}
+
+                        <LanguageSwitcher />
                     </div>
                 </nav>
+            </header>
+
+            {/* Mobile Header */}
+            <header className="md:hidden bg-white border-b border-border">
+                <div className="flex items-center justify-between px-4 py-3">
+
+                    <NavLink to="/" className="flex flex-col">
+                        <span className="text-xl font-bold text-brand">
+                            {content.brand}
+                        </span>
+                        <span className="text-xs text-muted">
+                            {content.location}
+                        </span>
+                    </NavLink>
+
+                    <LanguageSwitcher />
+
+                </div>
             </header>
 
             {/* Mobile Bottom Navigation */}
@@ -54,9 +86,7 @@ function Navbar() {
                                 to={item.path}
                                 end={item.path === '/'}
                                 className={({ isActive }) =>
-                                    `flex flex-col items-center justify-center gap-1 py-3 text-xs font-medium transition-colors ${isActive
-                                        ? 'text-brand'
-                                        : 'text-muted'
+                                    `flex flex-col items-center justify-center gap-1 py-3 text-xs font-medium transition-colors ${isActive ? 'text-brand' : 'text-muted'
                                     }`
                                 }
                             >

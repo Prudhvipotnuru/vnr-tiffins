@@ -11,7 +11,7 @@ export const translations = {
         about: 'మా గురించి',
 
         heroLabel: 'గాజువాకలో మీకు ఇష్టమైన టిఫిన్స్',
-        heroTitle: 'ఆంధ్రా రుచులు... మీ మనసుకు దగ్గరగా!',
+        heroTitle: 'తెలుగు రుచులు... మీ మనసుకు దగ్గరగా!',
         heroDescription:
             'మీకు నచ్చిన టిఫిన్స్‌ను ఆస్వాదించండి. ప్రత్యేక సందర్భాలకు బల్క్ ఆర్డర్లు కూడా అందుబాటులో ఉన్నాయి.',
 
@@ -30,7 +30,7 @@ export const translations = {
         about: 'About Us',
 
         heroLabel: 'Your neighbourhood tiffin destination',
-        heroTitle: 'Andhra flavours, closer to you!',
+        heroTitle: 'Andhra flavours, closer to your heart!',
         heroDescription:
             'Enjoy your favourite tiffins. Bulk orders are also available for special occasions.',
 
