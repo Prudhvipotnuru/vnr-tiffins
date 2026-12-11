@@ -3,11 +3,11 @@ import {
   RouterProvider,
 } from 'react-router-dom'
 import Layout from './components/Layout';
-import Menu from './components/Menu';
-import BulkOrders from './components/BulkOrders';
-import Contact from './components/Contact';
-import About from './components/About';
-import Home from './components/Home';
+import Menu from './pages/Menu';
+import BulkOrders from './pages/BulkOrders';
+import Contact from './pages/Contact';
+import About from './pages/About';
+import Home from './pages/Home';
 
 const router = createBrowserRouter([
   {
