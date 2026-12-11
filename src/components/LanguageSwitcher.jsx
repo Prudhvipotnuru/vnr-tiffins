@@ -4,10 +4,10 @@ function LanguageSwitcher() {
     const { language, setLanguage } = useLanguage()
 
     return (
-        <div className="flex items-center rounded-full border border-border p-1">
+        <div className="flex items-center rounded-full border-2 border-border p-1">
             <button
                 onClick={() => setLanguage('te')}
-                className={`px-3 py-1.5 rounded-full text-sm font-semibold ${language === 'te'
+                className={`px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer ${language === 'te'
                         ? 'bg-brand text-white'
                         : 'text-muted'
                     }`}
@@ -17,7 +17,7 @@ function LanguageSwitcher() {
 
             <button
                 onClick={() => setLanguage('en')}
-                className={`px-3 py-1.5 rounded-full text-sm font-semibold ${language === 'en'
+                className={`px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer ${language === 'en'
                         ? 'bg-brand text-white'
                         : 'text-muted'
                     }`}
