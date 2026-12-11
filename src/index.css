@@ -1,1 +1,19 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #183D32;
+  --color-brand-light: #285747;
+  --color-accent: #D6A84F;
+  --color-surface: #FFFFFF;
+  --color-background: #FAFAF7;
+  --color-ink: #272B28;
+  --color-muted: #777E78;
+  --color-border: #E7EAE6;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family: Arial, sans-serif;
+}
