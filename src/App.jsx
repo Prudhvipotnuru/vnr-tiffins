@@ -8,6 +8,7 @@ import BulkOrders from './pages/BulkOrders';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Home from './pages/Home';
+import { LanguageProvider } from './context/LanguageContext';
 
 const router = createBrowserRouter([
   {
@@ -24,7 +25,11 @@ const router = createBrowserRouter([
 ])
 
 function App() {
-  return <RouterProvider router={router} />
+  return (
+    <LanguageProvider>
+      <RouterProvider router={router} />
+    </LanguageProvider>
+  )
 }
 
 export default App;
