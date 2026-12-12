@@ -16,7 +16,7 @@ function Menu() {
         <main className="min-h-screen bg-background">
             <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
 
-                <div className="mb-8">
+                <div className="mb-4">
                     <p className="mb-2 text-sm font-semibold tracking-wide text-accent">
                         VNR TIFFINS
                     </p>
@@ -37,8 +37,8 @@ function Menu() {
                                     onClick={() => setActiveCategory(menuCat.id)}
                                     aria-pressed={isActive}
                                     className={`whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${isActive
-                                            ? 'bg-brand text-white shadow-sm'
-                                            : 'border border-border bg-white text-muted hover:border-brand hover:text-brand'
+                                        ? 'bg-brand text-white shadow-sm'
+                                        : 'border border-border bg-white text-muted hover:border-brand hover:text-brand'
                                         }`}
                                 >
                                     {menuCat.label[language]}
@@ -49,9 +49,13 @@ function Menu() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-4">
-                    {filteredItems.map((item) => (
-                        <MenuItem key={item.id} item={item} />
-                    ))}
+                    {activeCategory === 'all' ?
+                        menuItems.map((item) => (
+                            <MenuItem key={item.id} item={item} />
+                        ))
+                        : filteredItems.map((item) => (
+                            <MenuItem key={item.id} item={item} />
+                        ))}
                 </div>
 
             </section>

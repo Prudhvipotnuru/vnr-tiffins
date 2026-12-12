@@ -1,5 +1,12 @@
 export const menuCategories = [
     {
+        id: 'all',
+        label: {
+            te: 'అన్నీ టీఫ్ఫిన్స్',
+            en: 'All Tiffins'
+        }
+    },
+    {
         id: 'idli-vada',
         label: {
             te: 'ఇడ్లీ & వడ',
