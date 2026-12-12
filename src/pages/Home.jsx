@@ -13,21 +13,21 @@ function Home() {
                 {/* Hero content */}
                 <div className="flex flex-col items-start gap-6">
 
-                    <div className="flex items-center gap-2 text-accent
+                    {/* <div className="flex items-center gap-2 text-accent
                           text-xs font-semibold tracking-widest uppercase">
                         <MapPin size={16} />
                         {content.location}
-                    </div>
+                    </div> */}
+
+                    <p className="text-sm font-semibold text-accent">
+                        {content.heroLabel}
+                    </p>
 
                     <h1 className="text-4xl md:text-6xl
                          font-bold tracking-tight text-brand
                          leading-[1.1]">
                         {content.heroTitle}
                     </h1>
-
-                    <p className="text-sm font-semibold text-accent">
-                        {content.heroLabel}
-                    </p>
 
                     <p className="text-muted text-base md:text-lg
                         leading-relaxed max-w-md">
