@@ -17,6 +17,7 @@ export const translations = {
 
         exploreMenu: 'మెనూ చూడండి',
         bulkEnquiry: 'బల్క్ ఆర్డర్లు',
+        menuTitle: 'మా మెనూ',
     },
 
     en: {
@@ -37,5 +38,6 @@ export const translations = {
 
         exploreMenu: 'Explore Menu',
         bulkEnquiry: 'Bulk Orders',
+        menuTitle: 'Our Menu',
     },
 }
