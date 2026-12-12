@@ -14,12 +14,12 @@ function Home() {
                 <div className="flex flex-col items-start gap-6">
 
                     <div className="flex items-center gap-2 text-accent
-                          text-sm font-semibold tracking-widest uppercase">
+                          text-xs font-semibold tracking-widest uppercase">
                         <MapPin size={16} />
                         {content.location}
                     </div>
 
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl
+                    <h1 className="text-4xl md:text-6xl
                          font-bold tracking-tight text-brand
                          leading-[1.1]">
                         {content.heroTitle}
@@ -73,7 +73,7 @@ function Home() {
                             {content.brand}
                         </p>
                         <p className="text-muted text-sm">
-                            South Indian favourites
+                            {content.heroImageCaption}
                         </p>
                     </div>
                 </div>
