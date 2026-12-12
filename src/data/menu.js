@@ -17,7 +17,7 @@ export const menuItems = [
   {
     id: 3,
     category: 'idli-vada',
-    name: { te: 'సాంబార్ ఇడ్లీ', en: 'Single Sambar Idly' },
+    name: { te: 'సింగిల్ సాంబార్ ఇడ్లీ', en: 'Single Sambar Idly' },
     quantity: 1,
     price: 20,
   },
