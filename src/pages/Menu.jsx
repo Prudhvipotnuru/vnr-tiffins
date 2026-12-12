@@ -25,7 +25,7 @@ function Menu() {
                     </h1>
                 </div>
 
-                <div className="-mx-4 mb-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+                <div className="-mx-4 mb-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 no-scrollbar">
                     <div className="flex w-max min-w-full gap-2">
                         {menuCategories.map((menuCat) => {
                             const isActive = activeCategory === menuCat.id;

@@ -3,7 +3,7 @@ export const menuCategories = [
         id: 'all',
         label: {
             te: 'అన్నీ టీఫ్ఫిన్స్',
-            en: 'All Tiffins'
+            en: 'All Items'
         }
     },
     {
