@@ -8,7 +8,7 @@ function Menu() {
     const [activeCategory, setActiveCategory] = useState('idli-vada');
     const { content, language } = useLanguage();
 
-    const filteredItems = menuItems.filter(
+    const filteredItems = activeCategory === 'all' ? menuItems : menuItems.filter(
         (item) => item.category === activeCategory
     );
 
@@ -49,13 +49,9 @@ function Menu() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-4">
-                    {activeCategory === 'all' ?
-                        menuItems.map((item) => (
-                            <MenuItem key={item.id} item={item} />
-                        ))
-                        : filteredItems.map((item) => (
-                            <MenuItem key={item.id} item={item} />
-                        ))}
+                    {filteredItems.map((item) => (
+                        <MenuItem key={item.id} item={item} />
+                    ))}
                 </div>
 
             </section>
