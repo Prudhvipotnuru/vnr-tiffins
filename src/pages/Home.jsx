@@ -22,11 +22,12 @@ function Home() {
                     <h1 className="text-4xl md:text-6xl lg:text-7xl
                          font-bold tracking-tight text-brand
                          leading-[1.1]">
-                        Good food.
-                        <span className="block text-brand-light">
-                            Everyday comfort.
-                        </span>
+                        {content.heroTitle}
                     </h1>
+
+                    <p className="text-sm font-semibold text-accent">
+                        {content.heroLabel}
+                    </p>
 
                     <p className="text-muted text-base md:text-lg
                         leading-relaxed max-w-md">
