@@ -29,6 +29,7 @@ function Menu() {
                     <div className="flex w-max min-w-full gap-2">
                         {menuCategories.map((menuCat) => {
                             const isActive = activeCategory === menuCat.id;
+                            const count=menuCat.id==='all'?menuItems.length:menuItems.filter((item)=>item.category===menuCat.id).length;
 
                             return (
                                 <button
@@ -41,7 +42,7 @@ function Menu() {
                                         : 'border border-border bg-white text-muted hover:border-brand hover:text-brand'
                                         }`}
                                 >
-                                    {menuCat.label[language]}
+                                    {menuCat.label[language]} ({count})
                                 </button>
                             );
                         })}
