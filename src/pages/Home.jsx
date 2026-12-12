@@ -16,10 +16,10 @@ function Home() {
                     <div className="flex items-center gap-2 text-accent
                           text-sm font-semibold tracking-widest uppercase">
                         <MapPin size={16} />
-                        Gajuwaka, Visakhapatnam
+                        {content.location}
                     </div>
 
-                    <h1 className="text-5xl md:text-6xl lg:text-7xl
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl
                          font-bold tracking-tight text-brand
                          leading-[1.1]">
                         Good food.

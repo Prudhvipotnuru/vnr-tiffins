@@ -1,5 +1,4 @@
 import { useLanguage } from '../context/LanguageContext'
-
 function LanguageSwitcher() {
     const { language, setLanguage } = useLanguage()
 
@@ -8,8 +7,8 @@ function LanguageSwitcher() {
             <button
                 onClick={() => setLanguage('te')}
                 className={`px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer ${language === 'te'
-                        ? 'bg-brand text-white'
-                        : 'text-muted'
+                    ? 'bg-brand text-white'
+                    : 'text-muted'
                     }`}
             >
                 తెలుగు
@@ -18,8 +17,8 @@ function LanguageSwitcher() {
             <button
                 onClick={() => setLanguage('en')}
                 className={`px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer ${language === 'en'
-                        ? 'bg-brand text-white'
-                        : 'text-muted'
+                    ? 'bg-brand text-white'
+                    : 'text-muted'
                     }`}
             >
                 EN
