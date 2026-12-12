@@ -13,11 +13,12 @@ export const translations = {
         heroTitle: 'తెలుగు రుచులు... మీ మనసుకు దగ్గరగా!',
         heroImageCaption: 'మీకు ఇష్టమైన టిఫిన్స్',
         heroDescription:
-            'మీకు నచ్చిన టిఫిన్స్‌ను ఆస్వాదించండి. ప్రత్యేక సందర్భాలకు బల్క్ ఆర్డర్లు కూడా అందుబాటులో ఉన్నాయి.',
+            'మీకు నచ్చిన టిఫిన్స్‌ను ఆస్వాదించండి. ప్రత్యేక శుభకార్యములకు బల్క్ ఆర్డర్లు కూడా అందుబాటులో ఉన్నాయి.',
 
         exploreMenu: 'మెనూ చూడండి',
         bulkEnquiry: 'బల్క్ ఆర్డర్లు',
         menuTitle: 'మా మెనూ',
+        menuItemCount: 'రకాలు'
     },
 
     en: {
@@ -39,5 +40,6 @@ export const translations = {
         exploreMenu: 'Explore Menu',
         bulkEnquiry: 'Bulk Orders',
         menuTitle: 'Our Menu',
+        menuItemCount: 'items'
     },
 }

@@ -25,7 +25,7 @@ function Menu() {
                     </h1>
                 </div>
 
-                <div className="-mx-4 mb-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 no-scrollbar">
+                <div className="-mx-4 mb-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 no-scrollbar">
                     <div className="flex w-max min-w-full gap-2">
                         {menuCategories.map((menuCat) => {
                             const isActive = activeCategory === menuCat.id;
@@ -46,6 +46,9 @@ function Menu() {
                             );
                         })}
                     </div>
+                </div>
+                <div className="mb-5 ml-2 text-muted">
+                    {filteredItems.length} {content.menuItemCount}
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-4">
