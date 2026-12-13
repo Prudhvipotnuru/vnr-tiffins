@@ -7,11 +7,21 @@ import { MenuItem } from "../components/MenuItem";
 function Menu() {
     const [activeCategory, setActiveCategory] = useState('all');
     const { content, language } = useLanguage();
-    const [keyword,setKeyword] =useState('');
+    const [keyword, setKeyword] = useState('');
 
-    const filteredItems = activeCategory === 'all' ? menuItems : menuItems.filter(
-        (item) => item.category === activeCategory
-    );
+    const searchTerm = keyword.trim().toLowerCase();
+
+    const visibleItems = menuItems.filter((item) => {
+        const matchesCategory =
+            activeCategory === 'all' ||
+            item.category === activeCategory;
+
+        const matchesSearch =
+            item.name[language].toLowerCase().includes(searchTerm);
+
+        return matchesCategory && matchesSearch;
+    });
+
 
     return (
         <main className="min-h-screen bg-background">
@@ -24,18 +34,24 @@ function Menu() {
                     <h1 className="text-3xl font-bold tracking-tight text-brand sm:text-4xl md:text-5xl">
                         {content.menuTitle}
                     </h1>
-                    <div>
-                        <input type="text" name="" id="" 
-                        className="border-black border roundede-2xl"
-                        value={keyword} onChange={(e)=>setKeyword(e.target.value)}/>
+
+                    <div className="mt-6 max-w-lg">
+                        <input
+                            type="search"
+                            placeholder={language === 'te' ? 'టిఫిన్ పేరు వెతకండి...' : 'Search tiffins...'}
+                            value={keyword}
+                            onChange={(e) => setKeyword(e.target.value)}
+                            className="w-full rounded-xl border border-border bg-white px-4 py-3 text-ink shadow-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/10"
+                        />
                     </div>
+
                 </div>
 
                 <div className="-mx-4 mb-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 no-scrollbar">
                     <div className="flex w-max min-w-full gap-2">
                         {menuCategories.map((menuCat) => {
                             const isActive = activeCategory === menuCat.id;
-                            const count=menuCat.id==='all'?menuItems.length:menuItems.filter((item)=>item.category===menuCat.id).length;
+                            const count = menuCat.id === 'all' ? menuItems.length : menuItems.filter((item) => item.category === menuCat.id).length;
 
                             return (
                                 <button
@@ -55,16 +71,22 @@ function Menu() {
                     </div>
                 </div>
                 <div className="mb-5 ml-2 text-muted">
-                    {filteredItems.length} {content.menuItemCount}
+                    {visibleItems.length} {content.menuItemCount}
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-4">
-                    {filteredItems
-                    .filter((item)=>item.name[language].includes(keyword))
-                    .map((item) => (
-                        <MenuItem key={item.id} item={item} />
-                    ))}
-                </div>
+                {visibleItems.length > 0 ? (
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-4">
+                        {visibleItems.map((item) => (
+                            <MenuItem key={item.id} item={item} />
+                        ))}
+                    </div>
+                ) : (
+                    <p className="py-12 text-center text-muted">
+                        {language === 'te'
+                            ? 'మీరు వెతికిన టిఫిన్ అందుబాటులో లేదు.'
+                            : 'No matching tiffins found.'}
+                    </p>
+                )}
 
             </section>
         </main>
