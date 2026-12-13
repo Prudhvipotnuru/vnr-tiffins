@@ -3,6 +3,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { menuCategories } from "../data/menuCategories";
 import { menuItems } from "../data/menu";
 import { MenuItem } from "../components/MenuItem";
+import { Search } from "lucide-react";
 
 function Menu() {
     const [activeCategory, setActiveCategory] = useState('all');
@@ -17,7 +18,8 @@ function Menu() {
             item.category === activeCategory;
 
         const matchesSearch =
-            item.name[language].toLowerCase().includes(searchTerm);
+            item.name['en'].toLowerCase().includes(searchTerm)
+            || item.name['te'].toLowerCase().includes(searchTerm);
 
         return matchesCategory && matchesSearch;
     });
@@ -35,13 +37,20 @@ function Menu() {
                         {content.menuTitle}
                     </h1>
 
-                    <div className="mt-6 max-w-lg">
+                    <div className="relative mt-6 max-w-lg">
+                        <Search
+                            size={20}
+                            aria-hidden="true"
+                            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+                        />
+
                         <input
                             type="search"
                             placeholder={language === 'te' ? 'టిఫిన్ పేరు వెతకండి...' : 'Search tiffins...'}
                             value={keyword}
                             onChange={(e) => setKeyword(e.target.value)}
-                            className="w-full rounded-xl border border-border bg-white px-4 py-3 text-ink shadow-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/10"
+                            aria-label={language === 'te' ? 'టిఫిన్స్ వెతకండి' : 'Search tiffins'}
+                            className="w-full rounded-xl border border-border bg-white py-3 pl-11 pr-12 text-ink shadow-sm outline-none transition placeholder:text-muted/80 focus:border-brand focus:ring-2 focus:ring-brand/10"
                         />
                     </div>
 
