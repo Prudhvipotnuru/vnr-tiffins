@@ -5,8 +5,9 @@ import { menuItems } from "../data/menu";
 import { MenuItem } from "../components/MenuItem";
 
 function Menu() {
-    const [activeCategory, setActiveCategory] = useState('idli-vada');
+    const [activeCategory, setActiveCategory] = useState('all');
     const { content, language } = useLanguage();
+    const [keyword,setKeyword] =useState('');
 
     const filteredItems = activeCategory === 'all' ? menuItems : menuItems.filter(
         (item) => item.category === activeCategory
@@ -23,6 +24,11 @@ function Menu() {
                     <h1 className="text-3xl font-bold tracking-tight text-brand sm:text-4xl md:text-5xl">
                         {content.menuTitle}
                     </h1>
+                    <div>
+                        <input type="text" name="" id="" 
+                        className="border-black border roundede-2xl"
+                        value={keyword} onChange={(e)=>setKeyword(e.target.value)}/>
+                    </div>
                 </div>
 
                 <div className="-mx-4 mb-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 no-scrollbar">
@@ -53,7 +59,9 @@ function Menu() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-4">
-                    {filteredItems.map((item) => (
+                    {filteredItems
+                    .filter((item)=>item.name[language].includes(keyword))
+                    .map((item) => (
                         <MenuItem key={item.id} item={item} />
                     ))}
                 </div>
