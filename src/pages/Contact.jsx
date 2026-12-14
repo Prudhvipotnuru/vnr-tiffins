@@ -80,7 +80,7 @@ function Contact() {
                                 className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-light"
                             >
                                 <Map size={18} />
-                                {isTelugu ? "మ్యాప్‌లో చూడండి" : "View on Google Maps"}
+                                {isTelugu ? "గూగుల్ మ్యాప్‌లో చూడండి" : "View on Google Maps"}
                             </a>
                         </div>
                     </div>
