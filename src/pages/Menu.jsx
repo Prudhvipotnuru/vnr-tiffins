@@ -17,9 +17,9 @@ function Menu() {
             activeCategory === 'all' ||
             item.category === activeCategory;
 
-        const matchesSearch =
-            item.name['en'].toLowerCase().includes(searchTerm)
-            || item.name['te'].toLowerCase().includes(searchTerm);
+        const matchesSearch = Object.values(item.name).some(
+            (name) => name.toLowerCase().includes(searchTerm)
+        );
 
         return matchesCategory && matchesSearch;
     });
